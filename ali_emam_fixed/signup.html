@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ali_emam_theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.style.colorScheme='dark';}else{document.documentElement.style.colorScheme='light';}}catch(e){}})();</script>
+  
+  <title>Create Account - Ali Emam Store</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .strength-track {
+      height: 4px;
+      background: var(--clr-border);
+      border-radius: 2px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+    .strength-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 2px;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+    .strength-label {
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      margin-top: 4px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo" aria-label="Ali Emam Store home">
+        <img src="Images/logo.png" alt="Ali Emam Store Logo" class="logo-img">
+        <span class="logo-text">Ali Emam Store</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Shop</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" class="nav-icon-btn" aria-label="Shopping cart">
+          <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+          <span class="cart-badge hidden" id="cart-badge" aria-live="polite">0</span>
+        </a>
+        <a href="login.html" class="nav-icon-btn" aria-label="Account"><i class="fa-regular fa-user" aria-hidden="true"></i></a>
+        <button class="menu-toggle nav-icon-btn" id="menu-toggle" aria-label="Open menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="mobile-nav-overlay" id="mobile-overlay"></div>
+    <div class="mobile-nav-drawer">
+      <button class="mobile-nav-close" id="mobile-close" aria-label="Close menu"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <ul class="mobile-nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Shop</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main>
+    <div class="auth-page">
+      <div class="auth-visual" aria-hidden="true" style="order:-1">
+        <img
+          class="auth-visual-bg"
+          src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80"
+          alt=""
+        >
+        <div class="auth-visual-quote">
+          <blockquote>
+            "The bitterness of poor quality remains long after the sweetness of low price is forgotten."
+          </blockquote>
+          <cite>- Benjamin Franklin</cite>
+        </div>
+      </div>
+
+      <div class="auth-panel">
+        <div class="auth-form-wrap">
+          <div class="auth-logo">
+            <a href="index.html" class="logo" aria-label="Go to homepage">
+              <img src="Images/logo.png" alt="Ali Emam Store Logo" class="logo-img">
+              <span class="logo-text">Ali Emam Store</span>
+            </a>
+          </div>
+
+          <h1 class="auth-heading">Create account</h1>
+          <p class="auth-sub">Join thousands of happy customers. It's free.</p>
+
+          <div class="social-auth">
+            <button class="social-auth-btn" type="button" id="google-signup-btn">
+              <span aria-hidden="true">G</span> Sign up with Google
+            </button>
+          </div>
+
+          <div class="form-divider" aria-hidden="true">or sign up with email</div>
+
+          <form id="signupForm" novalidate aria-label="Create account form">
+            <div class="form-group">
+              <label class="form-label" for="full-name">Full Name</label>
+              <input
+                type="text"
+                id="full-name"
+                name="full-name"
+                class="form-input"
+                placeholder="Ali Emam Rabbi"
+                autocomplete="name"
+                required
+              >
+              <span class="form-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-input"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              >
+              <span class="form-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="password">Password</label>
+              <div class="form-input-wrap">
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  class="form-input"
+                  placeholder="8+ characters"
+                  autocomplete="new-password"
+                  required
+                >
+                <button type="button" class="form-input-icon" data-password-toggle="password" aria-label="Show password" aria-pressed="false">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+              <div class="strength-track" aria-hidden="true">
+                <div class="strength-bar" id="strength-bar"></div>
+              </div>
+              <span class="strength-label" id="strength-label" aria-live="polite"></span>
+              <span class="form-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="confirm-password">Confirm Password</label>
+              <div class="form-input-wrap">
+                <input
+                  type="password"
+                  id="confirm-password"
+                  name="confirm-password"
+                  class="form-input"
+                  placeholder="Repeat password"
+                  autocomplete="new-password"
+                  required
+                >
+                <button type="button" class="form-input-icon" data-password-toggle="confirm-password" aria-label="Show password" aria-pressed="false">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+              <span class="form-error" role="alert"></span>
+            </div>
+
+            <div class="form-check">
+              <input type="checkbox" id="terms" name="terms" required>
+              <label for="terms">
+                I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-accent btn-full" style="padding:1rem">
+              Create Account &rarr;
+            </button>
+          </form>
+
+          <p class="auth-switch">
+            Already have an account? <a href="login.html">Sign in &rarr;</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/insforge-web.js"></script>
+  <script src="js/script.js"></script>
+  <script type="module" src="js/auth-ui.js"></script>
+  <script type="module" src="js/signup.js"></script>
+
+</body>
+</html>

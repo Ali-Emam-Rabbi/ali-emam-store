@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ali_emam_theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.style.colorScheme='dark';}else{document.documentElement.style.colorScheme='light';}}catch(e){}})();</script>
+  <title>Admin Panel - Ali Emam Store</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo" aria-label="Ali Emam Store home">
+        <img src="Images/logo.png" alt="Ali Emam Store Logo" class="logo-img">
+        <span class="logo-text">Ali Emam Store</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Shop</a></li>
+        <li><a href="profile.html">Profile</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" class="nav-icon-btn" aria-label="Shopping cart">
+          <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+          <span class="cart-badge hidden" id="cart-badge" aria-live="polite">0</span>
+        </a>
+        <a href="profile.html" class="nav-icon-btn" aria-label="Account"><i class="fa-regular fa-user" aria-hidden="true"></i></a>
+        <button class="menu-toggle nav-icon-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="mobile-nav-overlay" id="mobile-overlay"></div>
+    <div class="mobile-nav-drawer">
+      <button class="mobile-nav-close" id="mobile-close" aria-label="Close menu"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <ul class="mobile-nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Shop All</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a href="cart.html"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Cart</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main>
+    <div class="page-hero">
+      <div class="page-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb-sep" aria-hidden="true">/</span>
+          <span>Admin Panel</span>
+        </nav>
+        <h1 class="page-hero-title">Admin Dashboard</h1>
+        <p class="page-hero-sub">Monitor users, orders, and contact submissions</p>
+      </div>
+    </div>
+
+    <section class="admin-page">
+      <div class="admin-card-grid">
+        <article class="admin-stat-card">
+          <span class="section-label">Users</span>
+          <strong class="admin-stat-value" id="admin-users-count">0</strong>
+          <span class="admin-stat-label">Registered accounts</span>
+        </article>
+        <article class="admin-stat-card">
+          <span class="section-label">Orders</span>
+          <strong class="admin-stat-value" id="admin-orders-count">0</strong>
+          <span class="admin-stat-label">Saved order records</span>
+        </article>
+        <article class="admin-stat-card">
+          <span class="section-label">Messages</span>
+          <strong class="admin-stat-value" id="admin-messages-count">0</strong>
+          <span class="admin-stat-label">Customer inquiries</span>
+        </article>
+        <article class="admin-stat-card">
+          <span class="section-label">Revenue</span>
+          <strong class="admin-stat-value" id="admin-revenue-total">৳0</strong>
+          <span class="admin-stat-label">Tracked order total</span>
+        </article>
+      </div>
+
+      <section class="admin-table-card">
+        <div class="admin-table-head">
+          <div>
+            <span class="section-label">Orders</span>
+            <h2 class="section-title" style="font-size:1.8rem">Recent Orders</h2>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" data-admin-toggle="orders" style="display:none">See More</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Email</th>
+                <th>Total</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-table-card">
+        <div class="admin-table-head">
+          <div>
+            <span class="section-label">Users</span>
+            <h2 class="section-title" style="font-size:1.8rem">Recent Users</h2>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" data-admin-toggle="users" style="display:none">See More</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-table-card">
+        <div class="admin-table-head">
+          <div>
+            <span class="section-label">Messages</span>
+            <h2 class="section-title" style="font-size:1.8rem">Contact Messages</h2>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" data-admin-toggle="messages" style="display:none">See More</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Subject</th>
+                <th>Email</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="admin-messages-table"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 Ali Emam Store. Admin access only.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/insforge-web.js"></script>
+  <script src="js/script.js"></script>
+  <script type="module" src="js/auth-ui.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

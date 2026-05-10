@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ali_emam_theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.style.colorScheme='dark';}else{document.documentElement.style.colorScheme='light';}}catch(e){}})();</script>
+  
+  <title>Your Cart - Ali Emam Store</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo" aria-label="Ali Emam Store home">
+         <img src="images/logo.png" alt="Ali Emam Store Logo" class="logo-img">
+        <span class="logo-text">Ali Emam Store</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Shop</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" class="nav-icon-btn" aria-label="Shopping cart">
+          <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+          <span class="cart-badge hidden" id="cart-badge" aria-live="polite">0</span>
+        </a>
+        <a href="login.html" class="nav-icon-btn" aria-label="Account"><i class="fa-regular fa-user" aria-hidden="true"></i></a>
+        <button class="menu-toggle nav-icon-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  
+  <div class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="mobile-nav-overlay" id="mobile-overlay"></div>
+    <div class="mobile-nav-drawer">
+      <button class="mobile-nav-close" id="mobile-close" aria-label="Close menu"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <ul class="mobile-nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Shop All</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="cart.html"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Cart</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main>
+    
+    <div class="page-hero">
+      <div class="page-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb-sep" aria-hidden="true">/</span>
+          <span>Cart</span>
+        </nav>
+        <h1 class="page-hero-title">
+          Your Cart
+          <span id="cart-item-count" style="font-size:1.2rem;color:var(--clr-text-muted);font-family:var(--font-body);font-weight:400"></span>
+        </h1>
+      </div>
+    </div>
+
+    
+    <div id="cart-empty" class="cart-empty" style="display:none;max-width:600px;margin:var(--space-2xl) auto">
+      <div class="cart-empty-icon" aria-hidden="true"><i class="fa-solid fa-cart-shopping"></i></div>
+      <h2 class="cart-empty-title">Your cart is empty</h2>
+      <p class="cart-empty-sub">Looks like you haven't added anything yet. Let's fix that.</p>
+      <a href="products.html" class="btn btn-accent">Browse Products &rarr;</a>
+    </div>
+
+    
+    <div class="cart-page" id="cart-main" style="display:none">
+
+      
+      <section aria-label="Cart items">
+        <div class="cart-items" id="cart-items-container" aria-live="polite">
+          
+        </div>
+
+        
+        <div style="margin-top:var(--space-lg)">
+          <a href="products.html" class="btn btn-ghost">&larr; Continue Shopping</a>
+        </div>
+      </section>
+
+      
+      <aside aria-label="Order summary">
+        <div class="cart-summary">
+          <h2 class="summary-title">Order Summary</h2>
+
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <span id="summary-subtotal">$0.00</span>
+          </div>
+          <div class="summary-line">
+            <span>Shipping</span>
+            <span id="summary-shipping">&mdash;</span>
+          </div>
+          <div class="summary-line">
+            <span>Tax (8%)</span>
+            <span id="summary-tax">$0.00</span>
+          </div>
+
+          <div class="coupon-row">
+            <label for="coupon-input" class="sr-only">Coupon code</label>
+            <input type="text" id="coupon-input" placeholder="Coupon code (try Ali Emam Store10)" aria-label="Enter coupon code">
+            <button class="btn btn-outline btn-sm" id="apply-coupon">Apply</button>
+          </div>
+
+          <div class="summary-total">
+            <span>Total</span>
+            <span class="price" id="summary-total">$0.00</span>
+          </div>
+
+          <button class="checkout-btn" id="checkout-btn" aria-label="Proceed to checkout">
+            <i class="fa-solid fa-lock" aria-hidden="true"></i> Proceed to Checkout
+          </button>
+
+          
+          <div class="trust-badges" aria-label="Security and trust information">
+            <div class="trust-badge">
+              <span class="trust-badge-icon" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+              Secure
+            </div>
+            <div class="trust-badge">
+              <span class="trust-badge-icon" aria-hidden="true"><i class="fa-solid fa-rotate-left"></i></span>
+              30-Day Return
+            </div>
+            <div class="trust-badge">
+              <span class="trust-badge-icon" aria-hidden="true"><i class="fa-solid fa-truck-fast"></i></span>
+              Free $75+
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+             <img src="images/logo.png" alt="Ali Emam Store Logo" class="logo-img">
+            <span class="logo-text">Ali Emam Store</span>
+          </div>
+          <p class="footer-tagline">Curated goods for people who care about quality.</p>
+          <div class="footer-socials" aria-label="Social media links">
+            <a href="https://x.com/RABBI33536" target="_blank" class="social-btn" aria-label="Twitter" rel="noreferrer">
+              <i class="fa-brands fa-x-twitter"></i>
+            </a>
+            <a href="https://www.instagram.com/rabbi_3612/" target="_blank" class="social-btn" aria-label="Instagram" rel="noreferrer">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="https://www.facebook.com/aliemam.rabby" target="_blank" class="social-btn" aria-label="Facebook" rel="noreferrer">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/aliemamrabbi" target="_blank" class="social-btn" aria-label="LinkedIn" rel="noreferrer">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Shop</h3>
+          <ul class="footer-links" role="list">
+            <li><a href="products.html">All Products</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Help</h3>
+          <ul class="footer-links" role="list">
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Account</h3>
+          <ul class="footer-links" role="list">
+            <li><a href="login.html">Login</a></li>
+            <li><a href="signup.html">Sign Up</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 Ali Emam Store.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/insforge-web.js"></script>
+  <script src="js/script.js"></script>
+  <script type="module" src="js/auth-ui.js"></script>
+</body>
+</html>

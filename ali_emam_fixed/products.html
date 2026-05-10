@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ali_emam_theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.documentElement.style.colorScheme='dark';}else{document.documentElement.style.colorScheme='light';}}catch(e){}})();</script>
+  
+  <meta name="description" content="Shop all products at Ali Emam Store - electronics, accessories, clothing and kitchen goods.">
+  <title>Shop All Products - Ali Emam Store</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo" aria-label="Ali Emam Store home">
+         <img src="images/logo.png" alt="Ali Emam Store Logo" class="logo-img">
+        <span class="logo-text">Ali Emam Store</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Shop</a></li>
+        <li><a href="product-details.html?id=1">Featured</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" class="nav-icon-btn" aria-label="Shopping cart">
+          <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+          <span class="cart-badge hidden" id="cart-badge" aria-live="polite">0</span>
+        </a>
+        <a href="login.html" class="nav-icon-btn" aria-label="Account"><i class="fa-regular fa-user" aria-hidden="true"></i></a>
+        <button class="menu-toggle nav-icon-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  
+  <div class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="mobile-nav-overlay" id="mobile-overlay"></div>
+    <div class="mobile-nav-drawer">
+      <button class="mobile-nav-close" id="mobile-close" aria-label="Close menu"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <ul class="mobile-nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Shop All</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="cart.html"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Cart</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main>
+    
+    <div class="page-hero">
+      <div class="page-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb-sep" aria-hidden="true">/</span>
+          <span>Shop</span>
+        </nav>
+        <h1 class="page-hero-title">All Products</h1>
+        <p class="page-hero-sub">Discover our complete collection of curated goods</p>
+      </div>
+    </div>
+
+    
+    <div class="products-page">
+
+      
+      <aside class="sidebar" aria-label="Product filters">
+
+        
+        <div class="sidebar-widget">
+          <h2 class="sidebar-title">Categories</h2>
+          <div class="filter-list" role="group" aria-label="Filter by category">
+            <label class="filter-item">
+              <input type="checkbox" class="cat-filter" value="Electronics">
+              Electronics
+              <span class="filter-count">6</span>
+            </label>
+            <label class="filter-item">
+              <input type="checkbox" class="cat-filter" value="Accessories">
+              Accessories
+              <span class="filter-count">5</span>
+            </label>
+            <label class="filter-item">
+              <input type="checkbox" class="cat-filter" value="Clothing">
+              Clothing
+              <span class="filter-count">5</span>
+            </label>
+            <label class="filter-item">
+              <input type="checkbox" class="cat-filter" value="Kitchen">
+              Kitchen
+              <span class="filter-count">4</span>
+            </label>
+          </div>
+        </div>
+
+        
+        <div class="sidebar-widget">
+          <h2 class="sidebar-title">Price Range</h2>
+          <div class="price-range-display">
+            <span>&#2547;0</span>
+            <span id="price-value">&#2547;27,000</span>
+          </div>
+          <input
+            type="range"
+            id="price-range"
+            min="0"
+            max="27000"
+            value="27000"
+            step="500"
+            aria-label="Maximum price"
+          >
+        </div>
+
+        
+        <div class="sidebar-widget">
+          <h2 class="sidebar-title">Availability</h2>
+          <div class="filter-list">
+            <label class="filter-item">
+              <input type="checkbox" checked> In Stock
+            </label>
+            <label class="filter-item">
+              <input type="checkbox"> Pre-order
+            </label>
+          </div>
+        </div>
+
+      </aside>
+
+      
+      <section class="products-main" aria-label="Product listing">
+        
+        <div class="products-toolbar">
+          <span class="results-count" id="results-count" aria-live="polite">Loading...</span>
+          <label for="sort-select" class="sr-only">Sort products</label>
+          <select class="sort-select" id="sort-select" aria-label="Sort products">
+            <option value="">Sort: Default</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+          </select>
+        </div>
+
+        
+        <div class="products-grid" id="products-grid" aria-live="polite" aria-label="Product results">
+          
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+             <img src="images/logo.png" alt="Ali Emam Store Logo" class="logo-img">
+            <span class="logo-text">Ali Emam Store</span>
+          </div>
+          <p class="footer-tagline">Curated goods for people who care about quality.</p>
+          <div class="footer-socials" aria-label="Social media links">
+
+  <a href="https://x.com/RABBI33536" target="_blank" class="social-btn" aria-label="Twitter">
+    <i class="fa-brands fa-x-twitter"></i>
+  </a>
+
+  <a href="https://www.instagram.com/rabbi_3612/" target="_blank" class="social-btn" aria-label="Instagram">
+    <i class="fa-brands fa-instagram"></i>
+  </a>
+
+  <a href="https://www.facebook.com/aliemam.rabby" target="_blank" class="social-btn" aria-label="Facebook">
+    <i class="fa-brands fa-facebook-f"></i>
+  </a>
+
+  <a href="https://www.linkedin.com/in/aliemamrabbi" target="_blank" class="social-btn" aria-label="LinkedIn">
+    <i class="fa-brands fa-linkedin-in"></i>
+  </a>
+
+</div>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Shop</h3>
+          <ul class="footer-links" role="list">
+            <li><a href="products.html">All Products</a></li>
+            <li><a href="products.html?cat=Electronics">Electronics</a></li>
+            <li><a href="products.html?cat=Accessories">Accessories</a></li>
+            <li><a href="products.html?cat=Clothing">Clothing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Account</h3>
+          <ul class="footer-links" role="list">
+            <li><a href="login.html">Login</a></li>
+            <li><a href="signup.html">Sign Up</a></li>
+            <li><a href="cart.html"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Cart</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Newsletter</h3>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.5);margin-bottom:var(--sp-md)">
+            Get early access to new drops.
+          </p>
+          <form class="footer-newsletter-form" onsubmit="event.preventDefault();UI.toast('Subscribed!','success')">
+            <input type="email" placeholder="your@email.com" required>
+            <button type="submit"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 Ali Emam Store. All rights reserved.</p>
+        <nav class="footer-legal">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/products-data.js"></script>
+  <script type="module" src="js/insforge-web.js"></script>
+  <script src="js/script.js"></script>
+  <script type="module" src="js/auth-ui.js"></script>
+</body>
+</html>
